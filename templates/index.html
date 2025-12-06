@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Animated Scrapbook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="loadingScreen" class="active">
+        <div class="heart-loader"></div>
+        <p>Loading our story...</p>
+    </div>
+
+    <header>
+        <h1>💌 Our Animated Journey ✍️</h1>
+        <p>A peek into what happened while we weren't talking...</p>
+        <button id="addCardBtn" class="animated-btn">✨ Add New Memory ✨</button>
+    </header>
+
+    <main id="cardContainer">
+        </main>
+
+    <footer>
+        <p>This entire world is for you. ❤️</p>
+    </footer>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <input type="hidden" id="modalId">
+            <div class="modal-header">
+                <input type="text" id="modalTitle" class="modal-title" placeholder="A Snappy Title...">
+                <input type="text" id="modalDate" class="modal-date" placeholder="Date, e.g., Oct 25, 2025">
+            </div>
+            <textarea id="modalContent" class="modal-textarea" placeholder="Write your full story here..."></textarea>
+            
+            <div class="modal-actions">
+                <button id="saveCardBtn" class="modal-btn save-btn">💾 Save & Close</button>
+                <button id="closeModalBtn" class="modal-btn close-btn">❌ Discard Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
